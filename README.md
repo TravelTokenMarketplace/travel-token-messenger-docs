@@ -39,17 +39,19 @@ Once enabled, the site is published at:
 
 ```
 docs/
-  camino-messenger/
+  travel-token-messenger/
     _category_.json
     introduction.md
     cancellation.md
     sdk.md
+    wallets.md
     bot/
       _category_.json
       index.md
       installation.mdx
       configuration.mdx
       partner-plugin.md
+      developer-dashboard.md
 static/
   img/messenger/        - images referenced by the docs above
 src/
