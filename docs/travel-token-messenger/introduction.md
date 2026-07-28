@@ -201,7 +201,7 @@ Protobuf's compact binary serialization format results in smaller message sizes 
 
 In the gRPC metadata you can specify your messageID, from and to wallet addresses, so that the payload remains untouched and encrypted from P2P. You'll also find latency and processing time stamps of the different hops in the metadata, which gives you transparency and helps with troubleshooting. A performance report script is also available in the messenger bot repository.
 
-The `cmp` directory under "travel-token-messenger-protocol/proto" on Github, represents the core of our protocol definitions, under which you will find Main Message Types in "services" and Nested Messages in "types".
+The `ttm` directory under "travel-token-messenger-protocol/proto" on Github, represents the core of our protocol definitions, under which you will find Main Message Types in "services" and Nested Messages in "types".
 
 ### Protobuf and fields
 
@@ -260,9 +260,9 @@ Example: Partners A and B can still be trading on protocol version 4 (for exampl
 
 ### Service Versions
 
-The version of each Message Type, referred to as _"service versions"_, is specified in the package name, with the last folder in the protobuf package name file structure indicating the version (e.g., `cmp/services/accommodation/v1`). You can check out these package names on [buf.build](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs).
+The version of each Message Type, referred to as _"service versions"_, is specified in the package name, with the last folder in the protobuf package name file structure indicating the version (e.g., `ttm/services/accommodation/v1`). You can check out these package names on [buf.build](https://buf.build/ttm/messenger-protocol/docs).
 
-To define the supported capabilities for the partner configuration, we use the entire package name to refer to a service as a capability. For example: `cmp.services.accommodation.v1.AccommodationSearchService`.
+To define the supported capabilities for the partner configuration, we use the entire package name to refer to a service as a capability. For example: `ttm.services.accommodation.v1.AccommodationSearchService`.
 
 In one protocol release, each message type will be on its own service version. If many partners are actively collaborating on the Accommodation Service, this will lead to more updates for this message type then for others. We have decided to step away from semantic versioning and consider all changes in the protocol as breaking changes.
 
