@@ -112,6 +112,7 @@ const config = {
             items: [
               {
                 label: 'Discord',
+                // TODO(sam): confirm whether TTM keeps the Camino Discord or moves to a new server
                 href: 'https://discord.gg/camino',
               },
             ],

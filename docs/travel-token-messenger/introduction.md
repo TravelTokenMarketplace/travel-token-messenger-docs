@@ -28,7 +28,7 @@ At the booking step, the Bot abstracts all the blockchain interaction. Once part
 
 In the TTM Account Manager, each partner can configure the services offered or wanted. If desired a fee for a message can be configured by suppliers to be paid for information provision or to balance the cost of processing a large number of searches.
 
-__ToDo: update to new Discord server?__ Please do not hesitate to communicate your observations on this documentation like uncertainties, mistakes or missing explanations, so that we can continuously improve this documentation. Everybody can also participate in official Message Type reviews to help improve the message format. There is a Messenger Protocol review channel in our [Discord Server](https://discord.gg/camino). The network partners decide through voting on proposed changes.
+Please do not hesitate to communicate your observations on this documentation like uncertainties, mistakes or missing explanations, so that we can continuously improve this documentation. Everybody can also participate in official Message Type reviews to help improve the message format. There is a Messenger Protocol review channel in our [Discord Server](https://discord.gg/camino) (TODO(sam): confirm whether TTM keeps the Camino Discord or moves to a new server). The network partners decide through voting on proposed changes.
 
 ### Blockchain independency
 The Camino Messenger used to mint and transact exclusively on the Camino blockchain. The blockchain a TT Messenger Bot is interacting with is now configurable. The chain must be EVM compatible and we must have deployed the smart contracts that are required for account recognition and minting/transferring the booking tokens. Currently the TT Messenger is tested and operational on Base Sepolia (testnet).
@@ -339,7 +339,7 @@ Travel Token Messenger Protocol is published on [buf.build](https://buf.build/tt
 The links provided below offer access to the protocol definition for Travel Token Messenger.
 Your review and feedback as part of our transparent development process is a fundamental part of our joint effort to create the best standard for the travel industry, created, maintained and supported by the travel industry. Your feedback is always welcome and appreciated.
 
-So after going through the technical documentation, ask (if any) questions or provide feedback on [Discord](https://discord.gg/Travel Token). Install and tune the [gRPC SDK](https://buf.build/ttm/messenger-protocol/sdks/main) to map the messages for onboarding, searching, and validating offers.
+So after going through the technical documentation, ask (if any) questions or provide feedback on Discord (TODO(sam): confirm the current Discord invite for TTM). Install and tune the [gRPC SDK](https://buf.build/ttm/messenger-protocol/sdks/main) to map the messages for onboarding, searching, and validating offers.
 
 :::
 
