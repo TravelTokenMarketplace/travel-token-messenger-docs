@@ -116,7 +116,7 @@ Flags:
       --matrix.host string                          Sets the matrix host.
       --min_cheque_duration_until_expiration uint   Minimum valid duration until cheque expiration (in seconds). (default 15552000)
       --network_fee_recipient_bot_address string    Network fee recipient bot address.
-      --network_fee_recipient_cm_account string     Network fee recipient CMAccount address.
+      --network_fee_recipient_cm_account string     Network fee recipient TTMAccount address.
       --partner_plugin.ca_file string               The partner plugin RPC server CA certificate file.
       --partner_plugin.enabled                      Enable or disable the partner plugin rpc client. It must be enabled if bot's cm account supports at least one service.
       --partner_plugin.host string                  partner plugin RPC server host. (default "localhost:50051")
@@ -222,7 +222,7 @@ Flags:
       --matrix.host string                          Sets the matrix host.
       --min_cheque_duration_until_expiration uint   Minimum valid duration until cheque expiration (in seconds). (default 15552000)
       --network_fee_recipient_bot_address string    Network fee recipient bot address.
-      --network_fee_recipient_cm_account string     Network fee recipient CMAccount address.
+      --network_fee_recipient_cm_account string     Network fee recipient TTMAccount address.
       --partner_plugin.ca_file string               The partner plugin RPC server CA certificate file.
       --partner_plugin.enabled                      Enable or disable the partner plugin rpc client. It must be enabled if bot's cm account supports at least one service.
       --partner_plugin.host string                  partner plugin RPC server host. (default "localhost:50051")
@@ -305,7 +305,7 @@ The following known issues should be considered when using the Travel Token Mess
   types will be implemented using the `protovalidate` library.
 
 - **Single Bot Contact Limitation:** Currently, only the first bot returned by the
-  CM-Account is contacted by other bots. This limitation will be addressed in future
+  TTM Account is contacted by other bots. This limitation will be addressed in future
   updates to support High Availability and Failover within the Camino Messenger
   architecture.
 

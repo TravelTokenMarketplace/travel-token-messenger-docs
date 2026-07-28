@@ -35,15 +35,17 @@ Configuration incompatibilities introduced by new releases will be documented in
 **Supplier Example:**
 
 ```sh
-./examples/config/camino-messenger-bot-supplier-columbus.yaml
-./examples/config/camino-messenger-bot-supplier-camino.yaml
+# TODO(sam): confirm Base-oriented example config filenames (these still reference the old Camino network variants -columbus/-camino)
+./examples/config/travel-token-messenger-bot-supplier-columbus.yaml
+./examples/config/travel-token-messenger-bot-supplier-camino.yaml
 ```
 
 **Distributor Example:**
 
 ```sh
-./examples/config/camino-messenger-bot-distributor-columbus.yaml
-./examples/config/camino-messenger-bot-distributor-camino.yaml
+# TODO(sam): confirm Base-oriented example config filenames (these still reference the old Camino network variants -columbus/-camino)
+./examples/config/travel-token-messenger-bot-distributor-columbus.yaml
+./examples/config/travel-token-messenger-bot-distributor-camino.yaml
 ```
 
 **Example Supplier Bot Config File:**
@@ -60,19 +62,21 @@ developer_mode: true
 response_timeout: 10000
 
 # Booking Token contract address. This address will be used for minting, buying of Booking Tokens
-booking_token_address: 0xe2b8c92B6519d1A2020dA0A5fBbA99a43A2c0922
+# TODO(sam): confirm the Base Sepolia BookingToken address (pending fresh deployment)
+booking_token_address: TODO(sam)
 
-# C-Chain RPC URL
-chain_rpc_url: wss://api.camino.network/ext/bc/C/ws
+# EVM RPC URL (Base Sepolia)
+# TODO(sam): confirm the Base Sepolia RPC URL to use
+chain_rpc_url: TODO(sam)
 
 ### Bot identity
 
 # Private key of the bot in hex format without the 0x prefix.
-# Used for signing transactions on the c-chain, also used to log in into Matrix. This
-# address needs to have some funds to pay for transaction fees on the C-Chain.
+# Used for signing transactions on the target chain (Base), also used to log in into Matrix. This
+# address needs to have some funds to pay for transaction fees on Base.
 bot_key: YOUR_PRIVATE_KEY_HEX
 
-# Address of the CM Account that the bot belongs to
+# Address of the TTM Account that the bot belongs to
 cm_account_address: 0xYOUR_CM_ACCOUNT_ADDRESS
 
 ### Cheque handling
@@ -84,10 +88,12 @@ min_cheque_duration_until_expiration: 15552000 # 6 months
 cash_in_period: 86400 # 1 day
 
 # matrix application service bot address
-network_fee_recipient_bot_address: 0xbeb027D2f439805E17EAA16Da26c1FCa68a30232
+# TODO(sam): confirm the Base Sepolia network_fee_recipient_bot_address
+network_fee_recipient_bot_address: TODO(sam)
 
 # matrix application service cm account address
-network_fee_recipient_cm_account: 0x16DFfB3911BB0b1B53eF4d774804381f0B38B5d7
+# TODO(sam): confirm the Base Sepolia network_fee_recipient_cm_account (TTM Account)
+network_fee_recipient_cm_account: TODO(sam)
 
 ### Database
 db:
@@ -100,7 +106,8 @@ db:
 ### Matrix
 matrix:
   # Hostname of the Matrix server
-  host: messenger.chain4travel.com
+  # TODO(sam): confirm the current Matrix host (previously messenger.chain4travel.com)
+  host: TODO(sam)
 
 ### Partner Plugin
 partner_plugin:
@@ -148,19 +155,21 @@ developer_mode: true
 response_timeout: 10000
 
 # Booking Token contract address. This address will be used for minting, buying of Booking Tokens
-booking_token_address: 0xe2b8c92B6519d1A2020dA0A5fBbA99a43A2c0922
+# TODO(sam): confirm the Base Sepolia BookingToken address (pending fresh deployment)
+booking_token_address: TODO(sam)
 
-# C-Chain RPC URL
-chain_rpc_url: wss://api.camino.network/ext/bc/C/ws
+# EVM RPC URL (Base Sepolia)
+# TODO(sam): confirm the Base Sepolia RPC URL to use
+chain_rpc_url: TODO(sam)
 
 ### Bot identity
 
 # Private key of the bot in hex format without the 0x prefix.
-# Used for signing transactions on the c-chain, also used to log in into Matrix. This
-# address needs to have some funds to pay for transaction fees on the C-Chain.
+# Used for signing transactions on the target chain (Base), also used to log in into Matrix. This
+# address needs to have some funds to pay for transaction fees on Base.
 bot_key: YOUR_PRIVATE_KEY_HEX
 
-# Address of the CM Account that the bot belongs to
+# Address of the TTM Account that the bot belongs to
 cm_account_address: 0xYOUR_CM_ACCOUNT_ADDRESS
 
 ### Cheque handling
@@ -172,10 +181,12 @@ min_cheque_duration_until_expiration: 15552000 # 6 months
 cash_in_period: 86400 # 1 day
 
 # matrix application service bot address
-network_fee_recipient_bot_address: 0xbeb027D2f439805E17EAA16Da26c1FCa68a30232
+# TODO(sam): confirm the Base Sepolia network_fee_recipient_bot_address
+network_fee_recipient_bot_address: TODO(sam)
 
 # matrix application service cm account address
-network_fee_recipient_cm_account: 0x16DFfB3911BB0b1B53eF4d774804381f0B38B5d7
+# TODO(sam): confirm the Base Sepolia network_fee_recipient_cm_account (TTM Account)
+network_fee_recipient_cm_account: TODO(sam)
 
 ### Database
 db:
@@ -188,7 +199,8 @@ db:
 ### Matrix
 matrix:
   # Hostname of the Matrix server
-  host: messenger.chain4travel.com
+  # TODO(sam): confirm the current Matrix host (previously messenger.chain4travel.com)
+  host: TODO(sam)
 
 ### Partner Plugin (NOT USED FOR DISTRIBUTOR BOT)
 # partner_plugin:
@@ -230,13 +242,13 @@ rpc_server:
 | `response_timeout`                     | Timeout in milliseconds for waiting for a response from the Messaging server.                                                                     |
 | `booking_token_address`                | BookingToken smart contract address, fixed per environment.                                                                                       |
 | `chain_rpc_url`                        | RPC URL to interact with the EVM APIs                                                                                                             |
-| `bot_key`                              | Private key that is used to identify the bot in the messenger network and for the operation on C-Chain like BookingToken mint and buy operations. |
-| `cm_account_address`                   | Address of the CM Account that the bot belongs to                                                                                                 |
+| `bot_key`                              | Private key that is used to identify the bot in the messenger network and for the operation on Base like BookingToken mint and buy operations.   |
+| `cm_account_address`                   | Address of the TTM Account that the bot belongs to                                                                                                |
 | `cheque_expiration_time`               | The time until when the check expires. Default: 18144000 # 7 months                                                                               |
-| `min_cheque_duration_until_expiration` | The minimum time until when the check expires. Default: 5552000 # 6 months                                                                        |
+| `min_cheque_duration_until_expiration` | The minimum time until when the check expires. Default: 15552000 # 6 months                                                                       |
 | `cash_in_period`                       | Frequency of initiating the cash-in of the cheques: Default 86400 # 1 day                                                                         |
-| `network_fee_recipient_bot_address`    | Fixed address per environment: for Camino 0xbeb027D2f439805E17EAA16Da26c1FCa68a30232                                                              |
-| `network_fee_recipient_cm_account`     | Fixed address per environment: for Camino 0x16DFfB3911BB0b1B53eF4d774804381f0B38B5d7                                                              |
+| `network_fee_recipient_bot_address`    | Fixed address per environment: TODO(sam): confirm the Base Sepolia value                                                                          |
+| `network_fee_recipient_cm_account`     | Fixed address per environment: TODO(sam): confirm the Base Sepolia value                                                                          |
 | `db:migrations_path`                   | Path to migrations dir with sql up/down scripts. Schema is mandatory.                                                                             |
 | `db:path`                              | Path to database file, for example: distributor-bot.db                                                                                            |
 | `matrix:host`                          | Designates the host address of the Matrix server.                                                                                                 |
@@ -251,9 +263,9 @@ rpc_server:
 :::info SUPPORTED REQUEST TYPES
 
 The supported request types and the applicable service fee are taken from
-the CM account. The bot will not start-up when a message type is specified
-in the CM Account but not supported by the current version of the bot.
-Please make sure that the CM-Account and the running version of the bot
+the TTM Account. The bot will not start-up when a message type is specified
+in the TTM Account but not supported by the current version of the bot.
+Please make sure that the TTM Account and the running version of the bot
 are aligned with the supported versions of the services. The bot does
 always support the latest 3 versions of each service.
 
@@ -275,8 +287,8 @@ partner plugin settings. For further details, refer to the
 
 :::caution TRANSACTION FEES
 
-Ensure that your wallet, associated with the `bot_key`, contains CAM
-tokens to cover transaction fees. Your C-Chain address will be displayed when
+Ensure that your wallet, associated with the `bot_key`, contains Base ETH
+(the native coin) to cover transaction fees. Your Base address will be displayed when
 you run the bot.
 
 :::
