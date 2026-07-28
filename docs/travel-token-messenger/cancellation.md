@@ -32,13 +32,13 @@ improvement.
 When travel products are bought, it is expected that they can be cancelled as well.
 Conclusively a supplier that implements the Mint request to sell a travel product or
 service is expected to have implemented the cancellation as well. As such, cancellation
-is not a service that can be specified as such in the CM Account. Whether a minted
+is not a service that can be specified as such in the TTM Account. Whether a minted
 booking can be cancelled is defined by the `cancellable` boolean in the MintRS.
 
 `CheckCancellation` is a service. It is an optional operation that might or might
 not be supported by suppliers to check if a booking is cancellable and what the
 refund amount would be if cancelled at this moment. This service has to be configured
-in the CM Account.
+in the TTM Account.
 
 Imagine a partner would not implement cancellation and allow cancellation via an
 extranet, email or telephone call, this would violate the single point of truth
@@ -127,13 +127,13 @@ token, with additional details provided if an option is exclusive to one party.
 - Supplier partner plugin then send the `FinalizeCancellationRequest` to the
   supplier bot. (No need to call `AcceptCancellation` as finalize call implies
   the acceptance)
-- The supplier bot then calls `finalizeCancellation` function on their CM Account
+- The supplier bot then calls `finalizeCancellation` function on their TTM Account
   which sets the status of the cancellation to `FINALIZED` and updates the token
-  status to `CANCELLED`. (`finalizeCancellation` function on CM Accounts calls
+  status to `CANCELLED`. (`finalizeCancellation` function on TTM Accounts calls
   the `finalizeCancellation` function on the BookingToken contract)
 - In case of the payment token address is not `OFFCHAIN_PAYMENT`, the
   `finalizeCancellation` call also does the refund operation, transferring the
-  amount from the supplier's CM Account to the distributor's CM Account, in the
+  amount from the supplier's TTM Account to the distributor's TTM Account, in the
   currency of the provided payment token address. (ERC20 or native coin if the
   address is zero)
 - The `CancellationFinalized` event is emitted on-chain.
@@ -143,7 +143,7 @@ token, with additional details provided if an option is exclusive to one party.
 - The Distributor expects the reception of the `CancellationFinalizedNotification`,
   which should trigger a different workflow in case of on-chain or off-chain payment.
   - In case of on-chain payment the accountancy system should be advised of reception
-    of the refund in the CM Account.
+    of the refund in the TTM Account.
   - In case of off-chain payment, the accountancy system should be triggered to receive
     the specified refund amount via credit-note, IBAN transfer or VCC refund.
 - Supplier bot listens for on-chain events, receives the `CancellationFinalized`
@@ -151,7 +151,7 @@ token, with additional details provided if an option is exclusive to one party.
   plugin. As the booking token is now set to `CANCELLED`, the booking can
   definitively be cancelled in the inventory system.
   - In case of on-chain payment the accountancy system should be advised of the
-    transfer of the refund from the CM Account, after the
+    transfer of the refund from the TTM Account, after the
     `CancellationFinalizedNotification`.
   - In case of off-chain payment, the accountancy system should be triggered to
     transfer the specified refund amount via credit-note, IBAN transfer or VCC
@@ -251,148 +251,146 @@ the cancellation by the distributor.
 
 ## Sequence Diagram of the Cancellation Flow
 
-__ToDo: change the column names to the new account name__
-
 ```mermaid
 sequenceDiagram
     participant DistributorPlugin as Distributor<br>Plugin
-    participant DistributorCMA as Distributor<br>CMAccount/Bot
+    participant DistributorTTMA as Distributor<br>TTMAccount/Bot
     participant BookingToken as BookingToken<br>Contract
-    participant SupplierCMA as Supplier<br>CMAccount/Bot
+    participant SupplierTTMA as Supplier<br>TTMAccount/Bot
     participant SupplierPlugin as Supplier<br>Plugin
 
     Note over DistributorPlugin,SupplierPlugin: Token must be in BOUGHT state and be cancellable
 
     alt Distributor Initiates
-    DistributorPlugin->>DistributorCMA: InitiateCancellationRQ
-        DistributorCMA->>BookingToken: initiateCancellation<br>(tokenId, refundAmount, reason, reasonVersion)
+    DistributorPlugin->>DistributorTTMA: InitiateCancellationRQ
+        DistributorTTMA->>BookingToken: initiateCancellation<br>(tokenId, refundAmount, reason, reasonVersion)
         Note over BookingToken: Sets status to PENDING<br/>Records distributor accepted=true<br/>Records currentProposer=distributor
-        DistributorCMA->>DistributorPlugin:InitiateCancellationRS
-        BookingToken-->>SupplierCMA: CancellationPending(...)
-        BookingToken-->>SupplierCMA: CancellationReasons(...)
+        DistributorTTMA->>DistributorPlugin:InitiateCancellationRS
+        BookingToken-->>SupplierTTMA: CancellationPending(...)
+        BookingToken-->>SupplierTTMA: CancellationReasons(...)
         par
-            SupplierCMA->>SupplierPlugin: CancellationPending<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationPending<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationPending<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationPending<br>Notification
         end
 
     else Supplier Initiates
-        SupplierPlugin->>SupplierCMA: InitiateCancellationRQ
-        SupplierCMA->>BookingToken: initiateCancellation<br>(tokenId, refundAmount, reason, reasonVersion)
+        SupplierPlugin->>SupplierTTMA: InitiateCancellationRQ
+        SupplierTTMA->>BookingToken: initiateCancellation<br>(tokenId, refundAmount, reason, reasonVersion)
         Note over BookingToken: Sets status to PENDING<br/>Records supplier accepted=true<br/>Records currentProposer=supplier
-        SupplierCMA->>SupplierPlugin: InitiateCancellationRS
-        BookingToken-->>DistributorCMA: CancellationPending(...)
-        BookingToken-->>DistributorCMA: CancellationReasons(...)
+        SupplierTTMA->>SupplierPlugin: InitiateCancellationRS
+        BookingToken-->>DistributorTTMA: CancellationPending(...)
+        BookingToken-->>DistributorTTMA: CancellationReasons(...)
         par
-            SupplierCMA->>SupplierPlugin: CancellationPending<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationPending<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationPending<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationPending<br>Notification
         end
     end
 
     alt Other Party Accepts
         alt Supplier Accepts
             Note over BookingToken: Used mainly for countered proposals.<br/>For other cases supplier can directly call finalizeCancellation
-            SupplierPlugin->>SupplierCMA: AcceptCancellationRQ
-            SupplierCMA->>BookingToken: acceptCancellation<br>(tokenId, refundAmount)
+            SupplierPlugin->>SupplierTTMA: AcceptCancellationRQ
+            SupplierTTMA->>BookingToken: acceptCancellation<br>(tokenId, refundAmount)
             Note over BookingToken: Sets supplier accepted=true
-            SupplierCMA->>SupplierPlugin: AcceptCancellationRS
-            BookingToken-->>DistributorCMA: CancellationPending(...)
-            BookingToken-->>DistributorCMA: CancellationReasons(...)
+            SupplierTTMA->>SupplierPlugin: AcceptCancellationRS
+            BookingToken-->>DistributorTTMA: CancellationPending(...)
+            BookingToken-->>DistributorTTMA: CancellationReasons(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationPending<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationPending<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationPending<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationPending<br>Notification
             end
         else Distributor Accepts
-            DistributorPlugin->>DistributorCMA: AcceptCancellationRQ
-            DistributorCMA->>BookingToken: acceptCancellation<br>(tokenId, refundAmount)
+            DistributorPlugin->>DistributorTTMA: AcceptCancellationRQ
+            DistributorTTMA->>BookingToken: acceptCancellation<br>(tokenId, refundAmount)
             Note over BookingToken: Sets distributor accepted=true
-            DistributorCMA->>DistributorPlugin:AcceptCancellationRS
-            BookingToken-->>SupplierCMA: CancellationPending(...)
-            BookingToken-->>SupplierCMA: CancellationReasons(...)
+            DistributorTTMA->>DistributorPlugin:AcceptCancellationRS
+            BookingToken-->>SupplierTTMA: CancellationPending(...)
+            BookingToken-->>SupplierTTMA: CancellationReasons(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationPending<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationPending<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationPending<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationPending<br>Notification
             end
         end
     else Other Party Counters
         alt Distributor Counters
-            DistributorPlugin->>DistributorCMA: CounterCancellationRQ
-            DistributorCMA->>BookingToken: counterCancellation<br>(tokenId, newRefundAmount, reason, reasonVersion)
+            DistributorPlugin->>DistributorTTMA: CounterCancellationRQ
+            DistributorTTMA->>BookingToken: counterCancellation<br>(tokenId, newRefundAmount, reason, reasonVersion)
             Note over BookingToken: Updates refundAmount<br/>Sets currentProposer=distributor<br/>Increments timesCountered
-            DistributorCMA->>DistributorPlugin:CounterCancellationRS
-            BookingToken-->>SupplierCMA: CancellationPending(...)
-            BookingToken-->>SupplierCMA: CancellationReasons(...)
+            DistributorTTMA->>DistributorPlugin:CounterCancellationRS
+            BookingToken-->>SupplierTTMA: CancellationPending(...)
+            BookingToken-->>SupplierTTMA: CancellationReasons(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationPending<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationPending<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationPending<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationPending<br>Notification
             end
         else Supplier Counters
-            SupplierPlugin->>SupplierCMA: CounterCancellationRQ
-            SupplierCMA->>BookingToken: counterCancellation<br>(tokenId, newRefundAmount, reason, reasonVersion)
+            SupplierPlugin->>SupplierTTMA: CounterCancellationRQ
+            SupplierTTMA->>BookingToken: counterCancellation<br>(tokenId, newRefundAmount, reason, reasonVersion)
             Note over BookingToken: Updates refundAmount<br/>Sets currentProposer=supplier<br/>Increments timesCountered
-            SupplierCMA->>SupplierPlugin:CounterCancellationRS
-            BookingToken-->>DistributorCMA: CancellationPending(...)
-            BookingToken-->>DistributorCMA: CancellationReasons(...)
+            SupplierTTMA->>SupplierPlugin:CounterCancellationRS
+            BookingToken-->>DistributorTTMA: CancellationPending(...)
+            BookingToken-->>DistributorTTMA: CancellationReasons(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationPending<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationPending<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationPending<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationPending<br>Notification
             end
         end
     else Other Party Rejects
         alt Distributor Rejects
-            DistributorPlugin->>DistributorCMA:RejectCancellationRQ
-            DistributorCMA->>BookingToken: rejectCancellation<br>(tokenId, reason, reasonVersion)
+            DistributorPlugin->>DistributorTTMA:RejectCancellationRQ
+            DistributorTTMA->>BookingToken: rejectCancellation<br>(tokenId, reason, reasonVersion)
             Note over BookingToken: Sets status to REJECTED<br/>Increments timesRejected
-            DistributorCMA->>DistributorPlugin:RejectCancellationRS
-            BookingToken-->>SupplierCMA: CancellationRejected(...)
+            DistributorTTMA->>DistributorPlugin:RejectCancellationRS
+            BookingToken-->>SupplierTTMA: CancellationRejected(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationRejected<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationRejected<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationRejected<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationRejected<br>Notification
             end
         else Supplier Rejects
-            SupplierPlugin->>SupplierCMA:RejectCancellationRQ
-            SupplierCMA->>BookingToken: rejectCancellation<br>(tokenId, reason, reasonVersion)
+            SupplierPlugin->>SupplierTTMA:RejectCancellationRQ
+            SupplierTTMA->>BookingToken: rejectCancellation<br>(tokenId, reason, reasonVersion)
             Note over BookingToken: Sets status to REJECTED<br/>Increments timesRejected
-            SupplierCMA->>SupplierPlugin: RejectCancellationRS
-            BookingToken-->>DistributorCMA: CancellationRejected(...)
+            SupplierTTMA->>SupplierPlugin: RejectCancellationRS
+            BookingToken-->>DistributorTTMA: CancellationRejected(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationRejected<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationRejected<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationRejected<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationRejected<br>Notification
             end
     end
     else Current Proposer Withdraws
         alt Distributor Withdraws
-            DistributorPlugin->>DistributorCMA: WithdrawCancellationRQ
-            DistributorCMA->>BookingToken: withdrawCancellation<br>(tokenId, reason, reasonVersion)
+            DistributorPlugin->>DistributorTTMA: WithdrawCancellationRQ
+            DistributorTTMA->>BookingToken: withdrawCancellation<br>(tokenId, reason, reasonVersion)
             Note over BookingToken: Sets status to WITHDRAWN
-            DistributorCMA->>DistributorPlugin: WithdrawCancellationRS
-            BookingToken-->>SupplierCMA: CancellationWithdrawn(...)
+            DistributorTTMA->>DistributorPlugin: WithdrawCancellationRS
+            BookingToken-->>SupplierTTMA: CancellationWithdrawn(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationWithdrawn<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationWithdrawn<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationWithdrawn<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationWithdrawn<br>Notification
             end
         else Supplier Withdraws
-            SupplierPlugin->>SupplierCMA: WithdrawCancellationRQ
-            SupplierCMA->>BookingToken: withdrawCancellation<br>(tokenId, reason, reasonVersion)
+            SupplierPlugin->>SupplierTTMA: WithdrawCancellationRQ
+            SupplierTTMA->>BookingToken: withdrawCancellation<br>(tokenId, reason, reasonVersion)
             Note over BookingToken: Sets status to WITHDRAWN
-            SupplierCMA->>SupplierPlugin: WithdrawCancellationRS
-            BookingToken-->>DistributorCMA: CancellationWithdrawn(...)
+            SupplierTTMA->>SupplierPlugin: WithdrawCancellationRS
+            BookingToken-->>DistributorTTMA: CancellationWithdrawn(...)
             par
-            SupplierCMA->>SupplierPlugin: CancellationWithdrawn<br>Notification
-            DistributorCMA->>DistributorPlugin: CancellationWithdrawn<br>Notification
+            SupplierTTMA->>SupplierPlugin: CancellationWithdrawn<br>Notification
+            DistributorTTMA->>DistributorPlugin: CancellationWithdrawn<br>Notification
             end
         end
     end
 
     alt Successful Cancellation Path
-        SupplierPlugin->>SupplierCMA: FinalizeCancellationRQ
-        SupplierCMA->>BookingToken: finalizeCancellation<br>(tokenId, refundAmount)
+        SupplierPlugin->>SupplierTTMA: FinalizeCancellationRQ
+        SupplierTTMA->>BookingToken: finalizeCancellation<br>(tokenId, refundAmount)
         Note over BookingToken: Requires distributor accepted=true<br/>Sets status to FINALIZED<br/>Updates token status to CANCELLED<br>Supplier must send refund payment
-        SupplierCMA->>SupplierPlugin: FinalizeCancellationRS
-        BookingToken-->>DistributorCMA: CancellationFinalized(...)
-        BookingToken-->>DistributorCMA: Process refund payment
+        SupplierTTMA->>SupplierPlugin: FinalizeCancellationRS
+        BookingToken-->>DistributorTTMA: CancellationFinalized(...)
+        BookingToken-->>DistributorTTMA: Process refund payment
         par
-        SupplierCMA->>SupplierPlugin: CancellationFinalized<br>Notification
-        DistributorCMA->>DistributorPlugin: CancellationFinalized<br>Notification
+        SupplierTTMA->>SupplierPlugin: CancellationFinalized<br>Notification
+        DistributorTTMA->>DistributorPlugin: CancellationFinalized<br>Notification
         end
     end
 ```

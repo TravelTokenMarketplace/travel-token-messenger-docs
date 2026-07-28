@@ -22,13 +22,13 @@ The Travel Token Messenger protocol is created together with Partners from each 
 
 The   is a client server solution to relay messages between Distribution and Supply partners. Just like WhatsApp, partners are required to install a client in their environment, which we call the messenger Bot.
 
-Partners are required to build a connection between the Bot and their distribution or inventory system. We call that the Partner Plugin. An example implementation is provided in our github for Go and Java. SDKs are provided one our [buf.build](https://buf.build/chain4travel/Travel Token-messenger-protocol/sdks) page, where the right libraries/plugins can be downloaded for your language and tools.
+Partners are required to build a connection between the Bot and their distribution or inventory system. We call that the Partner Plugin. An example implementation is provided in our github for Go and Java. SDKs are provided one our [buf.build](https://buf.build/ttm/messenger-protocol/sdks) page, where the right libraries/plugins can be downloaded for your language and tools.
 
 At the booking step, the Bot abstracts all the blockchain interaction. Once partners have exchanged available products, price and availability and a specific choice has been made through the messenger and secured in the inventory system of the supply partner, the Supplier Bot mints a Booking Token and the Distributor Bot buys the Booking Token. For more details see the paragraphs below.
 
-__ToDo: update to the new TTM Account Manager:__ In the Partner Showroom, each partner can configure the services offered or wanted. If desired a fee for a message can be configured by suppliers to be paid for information provision or to balance the cost of processing a large number of searches.
+In the TTM Account Manager, each partner can configure the services offered or wanted. If desired a fee for a message can be configured by suppliers to be paid for information provision or to balance the cost of processing a large number of searches.
 
-__ToDo: update to new Discord server?__ Please do not hesitate to communicate your observations on this documentation like uncertainties, mistakes or missing explanations, so that we can continuously improve this documentation. Everybody can also participate in official Message Type reviews to help improve the message format. There is a Messenger Protocol review channel in our [Discord Server](https://discord.gg/camino). The network partners decide through voting on proposed changes.
+Please do not hesitate to communicate your observations on this documentation like uncertainties, mistakes or missing explanations, so that we can continuously improve this documentation. Everybody can also participate in official Message Type reviews to help improve the message format. There is a Messenger Protocol review channel in our [Discord Server](https://discord.gg/camino) (TODO(sam): confirm whether TTM keeps the Camino Discord or moves to a new server). The network partners decide through voting on proposed changes.
 
 ### Blockchain independency
 The Camino Messenger used to mint and transact exclusively on the Camino blockchain. The blockchain a TT Messenger Bot is interacting with is now configurable. The chain must be EVM compatible and we must have deployed the smart contracts that are required for account recognition and minting/transferring the booking tokens. Currently the TT Messenger is tested and operational on Base Sepolia (testnet).
@@ -98,7 +98,7 @@ Just like any API end-point from the web2 era, you can check the availability of
 
 #### Partners
 
-__ToDo: rewrite to the new UI of the TTM account manager__ Partner configuration can be managed via the Travel Token Partner Showroom, which forms part of the Travel Token Application Suite and is the section where partners can discover each other and initiate offline communication about the services they offer and want to obtain. Once the configuration has been set up for both partners as detailed [here](https://new.link), the online communication can be started and happens as described in the following of this page.
+Partner configuration can be managed via the TTM Account Manager, which is the section where partners can discover each other and initiate offline communication about the services they offer and want to obtain. Once the configuration has been set up for both partners as detailed TODO(sam): link to the TTM Account Manager partner configuration guide, the online communication can be started and happens as described in the following of this page.
 
 #### Onboarding
 
@@ -201,7 +201,7 @@ Protobuf's compact binary serialization format results in smaller message sizes 
 
 In the gRPC metadata you can specify your messageID, from and to wallet addresses, so that the payload remains untouched and encrypted from P2P. You'll also find latency and processing time stamps of the different hops in the metadata, which gives you transparency and helps with troubleshooting. A performance report script is also available in the messenger bot repository.
 
-The `cmp` directory under "travel-token-messenger-protocol/proto" on Github, represents the core of our protocol definitions, under which you will find Main Message Types in "services" and Nested Messages in "types".
+The `ttm` directory under "travel-token-messenger-protocol/proto" on Github, represents the core of our protocol definitions, under which you will find Main Message Types in "services" and Nested Messages in "types".
 
 ### Protobuf and fields
 
@@ -260,13 +260,13 @@ Example: Partners A and B can still be trading on protocol version 4 (for exampl
 
 ### Service Versions
 
-The version of each Message Type, referred to as _"service versions"_, is specified in the package name, with the last folder in the protobuf package name file structure indicating the version (e.g., `cmp/services/accommodation/v1`). You can check out these package names on [buf.build](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs).
+The version of each Message Type, referred to as _"service versions"_, is specified in the package name, with the last folder in the protobuf package name file structure indicating the version (e.g., `ttm/services/accommodation/v1`). You can check out these package names on [buf.build](https://buf.build/ttm/messenger-protocol/docs).
 
-To define the supported capabilities for the partner configuration, we use the entire package name to refer to a service as a capability. For example: `cmp.services.accommodation.v1.AccommodationSearchService`.
+To define the supported capabilities for the partner configuration, we use the entire package name to refer to a service as a capability. For example: `ttm.services.accommodation.v1.AccommodationSearchService`.
 
 In one protocol release, each message type will be on its own service version. If many partners are actively collaborating on the Accommodation Service, this will lead to more updates for this message type then for others. We have decided to step away from semantic versioning and consider all changes in the protocol as breaking changes.
 
-All new files will be added to a new version of the package instead of versioning each service individually and consecutively. For instance if we have a brand new file in the types and there is already v1, v2 and v3 present in the c4t branch, the newly added file will be in v4. Same goes for the services - if we already have v1 and v2, newly added files and modified files go into v3, no matter if the particular service was already present in v2,v1 or not at all. This is done to prevent circular package dependencies, which would pose no problem to protobuf but would result in an unusable SDK for instance for golang.
+All new files will be added to a new version of the package instead of versioning each service individually and consecutively. For instance if we have a brand new file in the types and there is already v1, v2 and v3 present in the `main` branch, the newly added file will be in v4. Same goes for the services - if we already have v1 and v2, newly added files and modified files go into v3, no matter if the particular service was already present in v2,v1 or not at all. This is done to prevent circular package dependencies, which would pose no problem to protobuf but would result in an unusable SDK for instance for golang.
 
 #### Version Transition Example
 
@@ -332,37 +332,39 @@ Whether you are integrating the Travel Token Message Types into your platform, e
 
 ## Travel Token Messenger Protocol API Documentation
 
-Travel Token Messenger Protocol is published on [buf.build](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/dev). You can find below direct links to different packages in the Travel Token Messenger Protocol definition.
+Travel Token Messenger Protocol is published on [buf.build](https://buf.build/ttm/messenger-protocol/docs/dev). You can find below direct links to different packages in the Travel Token Messenger Protocol definition.
 
 :::info NEXT STEPS
 
 The links provided below offer access to the protocol definition for Travel Token Messenger.
 Your review and feedback as part of our transparent development process is a fundamental part of our joint effort to create the best standard for the travel industry, created, maintained and supported by the travel industry. Your feedback is always welcome and appreciated.
 
-So after going through the technical documentation, ask (if any) questions or provide feedback on [Discord](https://discord.gg/Travel Token). Install and tune the [gRPC SDK](https://buf.build/chain4travel/Travel Token-messenger-protocol/sdks/main) to map the messages for onboarding, searching, and validating offers.
+So after going through the technical documentation, ask (if any) questions or provide feedback on Discord (TODO(sam): confirm the current Discord invite for TTM). Install and tune the [gRPC SDK](https://buf.build/ttm/messenger-protocol/sdks/main) to map the messages for onboarding, searching, and validating offers.
 
 :::
 
 |          Package          |                                                         Documentation Link                                                          |                                                                Github Link                                                                |
 | :-----------------------: | :---------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------: |
-| Main Module Documentation |                    [Main API Documentation](https://buf.build/chain4travel/travel-token-messenger-protocol/docs/main)                     |                            [Main Github Repository](https://github.com/chain4travel/Travel Token-messenger-protocol)                            |
-|   Accommodation Service   | [Accommodation API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.accommodation.v1) | [Accommodation Github Repository](https://github.com/chain4travel/Travel Token-messenger-protocol/tree/c4t/proto/cmp/services/accommodation/v1) |
-|     Activity Service      |      [Activity API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.activity.v1)      |         [Activity Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.activity.v1)         |
-|       Book Service        |          [Book API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.book.v1)          |             [Book Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.book.v1)             |
-|       Info Service        |          [Info API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.info.v1)          |             [Info Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.info.v1)             |
-|      Network Service      |       [Network API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.network.v1)       |          [Network Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.network.v1)          |
-|      Partner Service      |       [Partner API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.partner.v1)       |          [Partner Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.partner.v1)          |
-|       Ping Service        |          [Ping API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.ping.v1)          |             [Ping Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.ping.v1)             |
-|      SeatMap Service      |      [SeatMap API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.seat_map.v1)       |         [SeatMap Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.seat_map.v1)          |
-|     Transport Service     |     [Transport API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.transport.v1)     |        [Transport Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.transport.v1)        |
-|  Nested Messages (types)  |          [Nested Messages Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.types.v1)           |           [Nested Messages Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.types.v1)            |
+| Main Module Documentation |                    [Main API Documentation](https://buf.build/ttm/messenger-protocol/docs/main)                     |                            [Main Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol)                            |
+|   Accommodation Service   | [Accommodation API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.accommodation.v5) | [Accommodation Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/accommodation) |
+|     Activity Service      |      [Activity API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.activity.v5)      |         [Activity Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/activity)         |
+|       Book Service        |          [Book API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.book.v5)          |             [Book Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/book)             |
+|    Cancellation Service   |   [Cancellation API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.cancellation.v3)  |     [Cancellation Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/cancellation)     |
+|       Info Service        |          [Info API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.info.v3)          |             [Info Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/info)             |
+|     Insurance Service     |     [Insurance API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.insurance.v4)      |       [Insurance Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/insurance)       |
+|    Notification Service   |    [Notification API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.notification.v3)  |     [Notification Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/notification)     |
+|       Ping Service        |          [Ping API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.ping.v2)          |             [Ping Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/ping)             |
+|      SeatMap Service      |      [SeatMap API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.seat_map.v4)       |         [SeatMap Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/seat_map)         |
+|     Transport Service     |     [Transport API Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.services.transport.v5)     |        [Transport Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/transport)        |
+|  Nested Messages (types)  |          [Nested Messages Documentation](https://buf.build/ttm/messenger-protocol/docs/main%3Attm.types.v5)           |           [Nested Messages Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/types)            |
 
 ## Branches
 
 We have a few branches that we will use heavily in the development phase.
 
-| Branch     | Purpose                                                                                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `c4t/main` | The main branch on Github is called `c4t`. This branch will only include latest released code. Which is also tagged and pushed to buf.build's `main` branch |
-| `dev`      | This branch is for on-going development, where PRs are created against. When a new release is tagged, it is merged to `c4t` branch.                         |
-| `draft`    | This is used to sketch ideas and obtain feedback from partners, test the API documentation on buf.build.                                                    |
+| Branch | Purpose                                                                                                                                     |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main` | The released baseline. Only includes latest released code, which is also tagged and pushed to buf.build's `main` branch.                     |
+| `dev`  | This branch is for on-going development, where PRs are created against. When a new release is tagged, it is merged to `main`.                 |
+
+`draft` is no longer a git branch; it is now a BSR preview label produced by a manual workflow to test API documentation on buf.build before a release.

@@ -1,10 +1,10 @@
 ---
 sidebar_position: 15
 title: Partner Plugin
-description: Camino Messenger Bot Partner Plugin
+description: Travel Token Messenger Bot Partner Plugin
 ---
 
-# Camino Messenger Bot Partner Plugin
+# Travel Token Messenger Bot Partner Plugin
 
 :::info DRAFT DOCUMENTATION NOTICE
 
@@ -41,8 +41,8 @@ Example implementation can be found at `examples/rpc/partner-plugin/server.go` w
 Please note that the Partner Plugin is fundamentally a mockup designed solely
 for responding to incoming messages with mock data.
 
-This application is compatible with all request types outlined in the Camino
-Messenger Protocol. However, **it is not mandatory for a provider plugin** to
+This application is compatible with all request types outlined in the Travel
+Token Messenger Protocol. However, **it is not mandatory for a provider plugin** to
 incorporate request types that are not applicable to the partner's services.
 
 :::
@@ -71,8 +71,6 @@ Messenger Bot configuration file.
 
 ## Java Spring Boot Implementation
 
-An alternative implementation of the Partner Plugin is available in Java
-Spring Boot. It's maintenance has been discontinued .For more details, please visit
-the Chain4Travek GitHub repository.
-
-Spring Boot Partner Plugin repository on C4T repo: https://github.com/chain4travel/camino-messenger-plugin-example-spring-boot
+An alternative implementation of the Partner Plugin was available in Java
+Spring Boot. Its maintenance has been discontinued and the repository is no
+longer available.

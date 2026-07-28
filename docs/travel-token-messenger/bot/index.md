@@ -21,11 +21,12 @@ functionality for distributors and service providers by enabling the seamless
 integration of their existing systems with Travel Token Messenger.
 
 The Travel Token Messenger Bot (TTMB) depends on a Travel Token Messenger Account
-which can be managed **here** and for which the manuals are **here**
+which can be managed via the [Developer Dashboard](/docs/travel-token-messenger/bot/developer-dashboard)
+and for which the manuals are TODO(sam): link to the TTM Account manuals.
 
 There is a developer UI to create and manage accounts.
 
-Source code repository: [https://github.com/TravelTokenMarketplace/camino-messenger-bot](https://github.com/TravelTokenMarketplace/camino-messenger-bot)
+Source code repository: [https://github.com/TravelTokenMarketplace/travel-token-messenger-bot](https://github.com/TravelTokenMarketplace/travel-token-messenger-bot)
 
 **Quick Start:**
 
