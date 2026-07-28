@@ -332,37 +332,38 @@ Whether you are integrating the Travel Token Message Types into your platform, e
 
 ## Travel Token Messenger Protocol API Documentation
 
-Travel Token Messenger Protocol is published on [buf.build](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/dev). You can find below direct links to different packages in the Travel Token Messenger Protocol definition.
+Travel Token Messenger Protocol is published on [buf.build](https://buf.build/ttm/messenger-protocol/docs/dev). You can find below direct links to different packages in the Travel Token Messenger Protocol definition.
 
 :::info NEXT STEPS
 
 The links provided below offer access to the protocol definition for Travel Token Messenger.
 Your review and feedback as part of our transparent development process is a fundamental part of our joint effort to create the best standard for the travel industry, created, maintained and supported by the travel industry. Your feedback is always welcome and appreciated.
 
-So after going through the technical documentation, ask (if any) questions or provide feedback on [Discord](https://discord.gg/Travel Token). Install and tune the [gRPC SDK](https://buf.build/chain4travel/Travel Token-messenger-protocol/sdks/main) to map the messages for onboarding, searching, and validating offers.
+So after going through the technical documentation, ask (if any) questions or provide feedback on [Discord](https://discord.gg/Travel Token). Install and tune the [gRPC SDK](https://buf.build/ttm/messenger-protocol/sdks/main) to map the messages for onboarding, searching, and validating offers.
 
 :::
 
 |          Package          |                                                         Documentation Link                                                          |                                                                Github Link                                                                |
 | :-----------------------: | :---------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------: |
-| Main Module Documentation |                    [Main API Documentation](https://buf.build/chain4travel/travel-token-messenger-protocol/docs/main)                     |                            [Main Github Repository](https://github.com/chain4travel/Travel Token-messenger-protocol)                            |
-|   Accommodation Service   | [Accommodation API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.accommodation.v1) | [Accommodation Github Repository](https://github.com/chain4travel/Travel Token-messenger-protocol/tree/c4t/proto/cmp/services/accommodation/v1) |
-|     Activity Service      |      [Activity API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.activity.v1)      |         [Activity Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.activity.v1)         |
-|       Book Service        |          [Book API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.book.v1)          |             [Book Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.book.v1)             |
-|       Info Service        |          [Info API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.info.v1)          |             [Info Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.info.v1)             |
-|      Network Service      |       [Network API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.network.v1)       |          [Network Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.network.v1)          |
-|      Partner Service      |       [Partner API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.partner.v1)       |          [Partner Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.partner.v1)          |
-|       Ping Service        |          [Ping API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.ping.v1)          |             [Ping Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.ping.v1)             |
-|      SeatMap Service      |      [SeatMap API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.seat_map.v1)       |         [SeatMap Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.seat_map.v1)          |
-|     Transport Service     |     [Transport API Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.transport.v1)     |        [Transport Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.services.transport.v1)        |
-|  Nested Messages (types)  |          [Nested Messages Documentation](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.types.v1)           |           [Nested Messages Github Repository](https://buf.build/chain4travel/Travel Token-messenger-protocol/docs/main:cmp.types.v1)            |
+| Main Module Documentation |                    [Main API Documentation](https://buf.build/ttm/messenger-protocol/docs/main)                     |                            [Main Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol)                            |
+|   Accommodation Service   | [Accommodation API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.accommodation.v1) | [Accommodation Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/accommodation/v1) |
+|     Activity Service      |      [Activity API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.activity.v1)      |         [Activity Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/activity/v1)         |
+|       Book Service        |          [Book API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.book.v1)          |             [Book Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/book/v1)             |
+|       Info Service        |          [Info API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.info.v1)          |             [Info Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/info/v1)             |
+|      Network Service      |       [Network API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.network.v1)       |          [Network Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/network/v1)          |
+|      Partner Service      |       [Partner API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.partner.v1)       |          [Partner Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/partner/v1)          |
+|       Ping Service        |          [Ping API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.ping.v1)          |             [Ping Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/ping/v1)             |
+|      SeatMap Service      |      [SeatMap API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.seat_map.v1)       |         [SeatMap Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/seat_map/v1)          |
+|     Transport Service     |     [Transport API Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.services.transport.v1)     |        [Transport Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/services/transport/v1)        |
+|  Nested Messages (types)  |          [Nested Messages Documentation](https://buf.build/ttm/messenger-protocol/docs/main:ttm.types.v1)           |           [Nested Messages Github Repository](https://github.com/TravelTokenMarketplace/travel-token-messenger-protocol/tree/main/proto/ttm/types/v1)            |
 
 ## Branches
 
 We have a few branches that we will use heavily in the development phase.
 
-| Branch     | Purpose                                                                                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `c4t/main` | The main branch on Github is called `c4t`. This branch will only include latest released code. Which is also tagged and pushed to buf.build's `main` branch |
-| `dev`      | This branch is for on-going development, where PRs are created against. When a new release is tagged, it is merged to `c4t` branch.                         |
-| `draft`    | This is used to sketch ideas and obtain feedback from partners, test the API documentation on buf.build.                                                    |
+| Branch | Purpose                                                                                                                                     |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main` | The released baseline. Only includes latest released code, which is also tagged and pushed to buf.build's `main` branch.                     |
+| `dev`  | This branch is for on-going development, where PRs are created against. When a new release is tagged, it is merged to `main`.                 |
+
+`draft` is no longer a git branch; it is now a BSR preview label produced by a manual workflow to test API documentation on buf.build before a release.

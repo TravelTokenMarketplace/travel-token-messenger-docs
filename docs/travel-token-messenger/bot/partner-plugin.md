@@ -71,8 +71,6 @@ Messenger Bot configuration file.
 
 ## Java Spring Boot Implementation
 
-An alternative implementation of the Partner Plugin is available in Java
-Spring Boot. It's maintenance has been discontinued .For more details, please visit
-the Chain4Travek GitHub repository.
-
-Spring Boot Partner Plugin repository on C4T repo: https://github.com/chain4travel/camino-messenger-plugin-example-spring-boot
+An alternative implementation of the Partner Plugin was available in Java
+Spring Boot. Its maintenance has been discontinued and the repository is no
+longer available.

@@ -6,7 +6,7 @@ description: Overview of the Camino Messenger Developer Dashboard
 
 # Developer Dashboard
 
-The [Camino Messenger Developer Dashboard](https://traveltokenmarketplace.github.io/camino-messenger-contracts/) is a web interface for inspecting and managing CM Accounts and their on-chain configuration. Connect your wallet using the **Connect Wallet** button in the top right, and select your target network (e.g. Base Sepolia for testnet).
+The Camino Messenger Developer Dashboard (TODO(sam): confirm the new Developer Dashboard URL on the `travel-token-messenger-contracts` GitHub Pages site) is a web interface for inspecting and managing CM Accounts and their on-chain configuration. Connect your wallet using the **Connect Wallet** button in the top right, and select your target network (e.g. Base Sepolia for testnet).
 
 ## Main Menu
 
