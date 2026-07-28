@@ -98,7 +98,7 @@ Just like any API end-point from the web2 era, you can check the availability of
 
 #### Partners
 
-__ToDo: rewrite to the new UI of the TTM account manager__ Partner configuration can be managed via the Travel Token Partner Showroom, which forms part of the Travel Token Application Suite and is the section where partners can discover each other and initiate offline communication about the services they offer and want to obtain. Once the configuration has been set up for both partners as detailed [here](https://new.link), the online communication can be started and happens as described in the following of this page.
+Partner configuration can be managed via the TTM Account Manager, which is the section where partners can discover each other and initiate offline communication about the services they offer and want to obtain. Once the configuration has been set up for both partners as detailed TODO(sam): link to the TTM Account Manager partner configuration guide, the online communication can be started and happens as described in the following of this page.
 
 #### Onboarding
 
@@ -266,7 +266,7 @@ To define the supported capabilities for the partner configuration, we use the e
 
 In one protocol release, each message type will be on its own service version. If many partners are actively collaborating on the Accommodation Service, this will lead to more updates for this message type then for others. We have decided to step away from semantic versioning and consider all changes in the protocol as breaking changes.
 
-All new files will be added to a new version of the package instead of versioning each service individually and consecutively. For instance if we have a brand new file in the types and there is already v1, v2 and v3 present in the c4t branch, the newly added file will be in v4. Same goes for the services - if we already have v1 and v2, newly added files and modified files go into v3, no matter if the particular service was already present in v2,v1 or not at all. This is done to prevent circular package dependencies, which would pose no problem to protobuf but would result in an unusable SDK for instance for golang.
+All new files will be added to a new version of the package instead of versioning each service individually and consecutively. For instance if we have a brand new file in the types and there is already v1, v2 and v3 present in the `main` branch, the newly added file will be in v4. Same goes for the services - if we already have v1 and v2, newly added files and modified files go into v3, no matter if the particular service was already present in v2,v1 or not at all. This is done to prevent circular package dependencies, which would pose no problem to protobuf but would result in an unusable SDK for instance for golang.
 
 #### Version Transition Example
 

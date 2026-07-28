@@ -1,10 +1,10 @@
 ---
 sidebar_position: 15
 title: Partner Plugin
-description: Camino Messenger Bot Partner Plugin
+description: Travel Token Messenger Bot Partner Plugin
 ---
 
-# Camino Messenger Bot Partner Plugin
+# Travel Token Messenger Bot Partner Plugin
 
 :::info DRAFT DOCUMENTATION NOTICE
 
@@ -41,8 +41,8 @@ Example implementation can be found at `examples/rpc/partner-plugin/server.go` w
 Please note that the Partner Plugin is fundamentally a mockup designed solely
 for responding to incoming messages with mock data.
 
-This application is compatible with all request types outlined in the Camino
-Messenger Protocol. However, **it is not mandatory for a provider plugin** to
+This application is compatible with all request types outlined in the Travel
+Token Messenger Protocol. However, **it is not mandatory for a provider plugin** to
 incorporate request types that are not applicable to the partner's services.
 
 :::

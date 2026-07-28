@@ -1,12 +1,12 @@
 ---
 sidebar_position: 5
 title: Installation
-description: How to install Camino Messenger Bot?
+description: How to install Travel Token Messenger Bot?
 ---
 
 import AsciinemaEmbed from "/src/components/AsciinemaScriptInjector";
 
-# Camino Messenger Bot Installation
+# Travel Token Messenger Bot Installation
 
 :::info DRAFT DOCUMENTATION NOTICE
 
@@ -108,11 +108,11 @@ Flags:
       --chain_rpc_url string                        C-chain RPC URL.
       --cheque_expiration_time uint                 Cheque expiration time (in seconds). (default 18144000)
       --cm_account_address string                   Sets bot cm account address.
-      --config string                               path to config file dir (default "camino-messenger-bot.yaml")
+      --config string                               path to config file dir (default "travel-token-messenger-bot.yaml")
       --db.migrations_path string                   Path to migration scripts. (default "file://./migrations")
       --db.path string                              Path to database dir. (default "cmb-db")
       --developer_mode                              Sets developer mode.
-  -h, --help                                        help for camino-messenger-bot
+  -h, --help                                        help for travel-token-messenger-bot
       --matrix.host string                          Sets the matrix host.
       --min_cheque_duration_until_expiration uint   Minimum valid duration until cheque expiration (in seconds). (default 15552000)
       --network_fee_recipient_bot_address string    Network fee recipient bot address.
@@ -132,7 +132,7 @@ Flags:
       --tracing.host string                         The tracing host. (default "localhost:4317")
       --tracing.insecure                            Whether the tracing connection should be insecure. (default true)
       --tracing.key_file string                     The tracing key file.
-  -v, --version                                     version for camino-messenger-bot
+  -v, --version                                     version for travel-token-messenger-bot
 ```
 
 You can also check and verify the version as:
@@ -163,6 +163,7 @@ the future, but for now, it is provided here for reference.
 To pull the latest released version:
 
 ```sh
+# TODO(sam): confirm the published Docker image name/namespace (c4tplatform org may have moved)
 docker pull c4tplatform/travel-token-messenger-bot:latest
 ```
 
@@ -214,11 +215,11 @@ Flags:
       --chain_rpc_url string                        C-chain RPC URL.
       --cheque_expiration_time uint                 Cheque expiration time (in seconds). (default 18144000)
       --cm_account_address string                   Sets bot cm account address.
-      --config string                               path to config file dir (default "camino-messenger-bot.yaml")
+      --config string                               path to config file dir (default "travel-token-messenger-bot.yaml")
       --db.migrations_path string                   Path to migration scripts. (default "file://./migrations")
       --db.path string                              Path to database dir. (default "cmb-db")
       --developer_mode                              Sets developer mode.
-  -h, --help                                        help for camino-messenger-bot
+  -h, --help                                        help for travel-token-messenger-bot
       --matrix.host string                          Sets the matrix host.
       --min_cheque_duration_until_expiration uint   Minimum valid duration until cheque expiration (in seconds). (default 15552000)
       --network_fee_recipient_bot_address string    Network fee recipient bot address.
@@ -238,7 +239,7 @@ Flags:
       --tracing.host string                         The tracing host. (default "localhost:4317")
       --tracing.insecure                            Whether the tracing connection should be insecure. (default true)
       --tracing.key_file string                     The tracing key file.
-  -v, --version                                     version for camino-messenger-bot
+  -v, --version                                     version for travel-token-messenger-bot
 ```
 
 Below is a screen capture of all the steps above done on Ubuntu 22.04.3 LTS:
@@ -284,7 +285,7 @@ The following known issues should be considered when using the Travel Token Mess
   may increase depending on network conditions, especially if the bot receives
   messages during this initialization period.
 
-- **Camino Messenger Account upgrade:** The CM Account has to be upgraded to the
+- **TTM Account upgrade:** The TTM Account has to be upgraded to the
   latest version, when upgrading the bot to v11.0.0 or later.
 
 - **Listening to events:** The bot is not yet persisting subscriptions to blockchain
@@ -306,7 +307,7 @@ The following known issues should be considered when using the Travel Token Mess
 
 - **Single Bot Contact Limitation:** Currently, only the first bot returned by the
   TTM Account is contacted by other bots. This limitation will be addressed in future
-  updates to support High Availability and Failover within the Camino Messenger
+  updates to support High Availability and Failover within the Travel Token Messenger
   architecture.
 
 - **Crash on Plugin Disconnection:** If the Partner Plugin disconnects while the bot
