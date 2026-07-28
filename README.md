@@ -1,6 +1,6 @@
-# camino-docs
+# travel-token-messenger-docs
 
-Camino Messenger documentation for Travel Token Marketplace, built with
+Travel Token Messenger documentation for Travel Token Marketplace, built with
 [Docusaurus](https://docusaurus.io/) and forked from the `camino-messenger`
 section of [chain4travel/camino-docs](https://github.com/chain4travel/camino-docs).
 
@@ -14,7 +14,7 @@ npm install
 npm start
 ```
 
-Starts a local dev server at `http://localhost:3000/camino-docs/` with hot reload.
+Starts a local dev server at `http://localhost:3000/travel-token-messenger-docs/` with hot reload.
 
 ## Build
 
@@ -33,7 +33,7 @@ site and publishes it via GitHub Pages (Actions-based deployment).
 One-time setup in the repo: **Settings → Pages → Source: "GitHub Actions"**.
 
 Once enabled, the site is published at:
-`https://travel-token-marketplace.github.io/camino-docs/`
+`https://traveltokenmarketplace.github.io/travel-token-messenger-docs/`
 
 ## Structure
 
@@ -75,7 +75,7 @@ src/
   rewrites image paths to include the site's `baseUrl` and content hash,
   only processes Markdown-syntax image nodes — raw HTML `<img src="...">`
   tags pass through untouched and will 404 once the site is served from a
-  subpath like `/camino-docs/`. A handful of images in the original content
+  subpath like `/travel-token-messenger-docs/`. A handful of images in the original content
   were converted from raw `<img>` to Markdown syntax for this reason.
 - **MDX component imports**: `installation.mdx` and `configuration.mdx`
   import `AsciinemaEmbed` from `/src/components/AsciinemaScriptInjector` to
